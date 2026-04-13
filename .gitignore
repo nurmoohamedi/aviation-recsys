@@ -28,3 +28,5 @@ data/generated/*.csv
 logs/*.log
 *.ipynb_checkpoints/
 .pytest_cache/
+
+docs

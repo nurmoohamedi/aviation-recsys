@@ -1,0 +1,78 @@
+# Направленный ациклический граф (DAG) тем обучения
+# Курсант должен освоить ВСЕ пререквизиты (mastery >= порога) для доступа к теме
+
+topics:
+  aerodynamics_basics:
+    display_name: "Аэродинамика: основы"
+    prerequisites: []
+    domain: "aerodynamics"
+
+  aerodynamics_advanced:
+    display_name: "Аэродинамика: продвинутый курс"
+    prerequisites: ["aerodynamics_basics"]
+    domain: "aerodynamics"
+
+  navigation_basics:
+    display_name: "Навигация: основы"
+    prerequisites: []
+    domain: "navigation"
+
+  navigation_instruments:
+    display_name: "Навигация: приборы"
+    prerequisites: ["navigation_basics"]
+    domain: "navigation"
+
+  navigation_advanced:
+    display_name: "Навигация: маршрутное планирование"
+    prerequisites: ["navigation_instruments", "meteorology_basics"]
+    domain: "navigation"
+
+  meteorology_basics:
+    display_name: "Метеорология: основы"
+    prerequisites: []
+    domain: "meteorology"
+
+  meteorology_aviation:
+    display_name: "Авиационная метеорология"
+    prerequisites: ["meteorology_basics", "aerodynamics_basics"]
+    domain: "meteorology"
+
+  atc_basics:
+    display_name: "ATC-процедуры: основы"
+    prerequisites: []
+    domain: "atc"
+
+  atc_radiotelephony:
+    display_name: "Радиотелефонные процедуры"
+    prerequisites: ["atc_basics"]
+    domain: "atc"
+
+  atc_advanced:
+    display_name: "ATC: нестандартные ситуации"
+    prerequisites: ["atc_radiotelephony", "navigation_instruments"]
+    domain: "atc"
+
+  flight_basics:
+    display_name: "Основы пилотирования"
+    prerequisites: ["aerodynamics_basics", "navigation_basics"]
+    domain: "flight"
+
+  simulator_vfr:
+    display_name: "Симулятор: визуальные полёты (VFR)"
+    prerequisites: ["flight_basics", "meteorology_basics"]
+    domain: "flight"
+
+  simulator_ifr:
+    display_name: "Симулятор: полёты по приборам (IFR)"
+    prerequisites: ["simulator_vfr", "navigation_instruments"]
+    domain: "flight"
+
+  emergency_procedures:
+    display_name: "Аварийные процедуры"
+    prerequisites: ["flight_basics", "atc_radiotelephony"]
+    domain: "safety"
+
+  crew_resource_management:
+    display_name: "CRM: управление ресурсами экипажа"
+    prerequisites: ["flight_basics", "atc_basics"]
+    domain: "safety"

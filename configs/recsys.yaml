@@ -1,0 +1,84 @@
+# === Общие параметры ===
+random_seed: 42
+top_k: 5
+
+# === Генерация данных ===
+data:
+  num_cadets: 50
+  num_materials: 120
+  num_interactions: 800
+  output_dir: "data/generated"
+  cadets_file: "cadets.csv"
+  materials_file: "materials.csv"
+  interactions_file: "interactions.csv"
+
+# === Веса моделей (гибридная комбинация) ===
+model:
+  content_weight: 0.4
+  rule_weight: 0.6
+  cold_start_rule_weight: 0.9
+  cold_start_content_weight: 0.1
+  cold_start_threshold: 3
+
+# === Веса стилей обучения по форматам ===
+learning_styles:
+  visual:
+    video: 1.0
+    diagram: 0.9
+    simulation: 0.8
+    text: 0.3
+    test: 0.5
+    practice_exercise: 0.5
+    lecture_audio: 0.3
+  auditory:
+    video: 0.8
+    text: 0.5
+    lecture_audio: 1.0
+    simulation: 0.4
+    test: 0.5
+    diagram: 0.4
+    practice_exercise: 0.4
+  kinesthetic:
+    simulation: 1.0
+    practice_exercise: 0.9
+    video: 0.4
+    text: 0.3
+    test: 0.6
+    diagram: 0.4
+    lecture_audio: 0.3
+  reading:
+    text: 1.0
+    diagram: 0.7
+    video: 0.4
+    simulation: 0.3
+    test: 0.6
+    practice_exercise: 0.5
+    lecture_audio: 0.5
+
+# === Пороги адаптации ===
+adaptation:
+  mastery_threshold: 0.8
+  struggle_threshold: 0.4
+  repeat_after_fail_count: 2
+  difficulty_step_up: 1
+  difficulty_step_down: 1
+  max_difficulty: 5
+  min_difficulty: 1
+  alternative_format_on_struggle: true
+
+# === Логирование ===
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  file: "logs/pipeline.log"
+
+# === Оценка ===
+evaluation:
+  test_split: 0.2
+  metrics:
+    - precision_at_k
+    - recall_at_k
+    - coverage
+    - prerequisite_violation_rate
+    - difficulty_alignment
+    - format_style_match_rate
